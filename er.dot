@@ -1,0 +1,9 @@
+digraph ER { rankdir=LR; node [shape=record,fontname="DejaVu Sans",fontsize=10,style=filled,fillcolor="#eaf1fb"]; edge [fontname="DejaVu Sans",fontsize=9];
+hotels [label="{hotels|PK hotel_id\lname\lcity\laddress\lstars\l}"];
+room_types [label="{room_types|PK type_id\ltype_name\lcapacity\lbase_price\l}"];
+rooms [label="{rooms|PK room_id\lFK hotel_id\lFK type_id\lroom_number\lfloor\l}"];
+guests [label="{guests|PK guest_id\lfull_name\lemail (UNIQUE)\lphone\lregistered_at\l}"];
+bookings [label="{bookings|PK booking_id\lFK guest_id\lFK room_id\lcheck_in\lcheck_out\lstatus\ltotal_price\l}"];
+payments [label="{payments|PK payment_id\lFK booking_id\lamount\lmethod\lpaid_at\l}"];
+booking_log [label="{booking_log|PK log_id\lbooking_id\laction\lold/new_status\l}",fillcolor="#f3f3f3"];
+hotels -> rooms [label="1 : N"]; room_types -> rooms [label="1 : N"]; rooms -> bookings [label="1 : N"]; guests -> bookings [label="1 : N"]; bookings -> payments [label="1 : N"]; bookings -> booking_log [style=dashed,label="тригер"]; }
