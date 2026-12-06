@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h3>Нове бронювання</h3>
+<form method="post"><select name="guest_id">{% for g in guests %}<option value="{{g.guest_id}}">{{g.full_name}}</option>{% endfor %}</select>
+<select name="room_id">{% for r in rooms %}<option value="{{r.room_id}}">{{r.label}}</option>{% endfor %}</select>
+<input type="date" name="check_in" required><input type="date" name="check_out" required><button>Забронювати</button></form>
+<table><tr><th>№</th><th>Гість</th><th>Готель</th><th>Номер</th><th>Заїзд</th><th>Виїзд</th><th>Статус</th><th>Сума</th><th></th></tr>
+{% for b in rows %}<tr><td>{{b.booking_id}}</td><td>{{b.guest}}</td><td>{{b.hotel}}</td><td>{{b.room_number}} ({{b.type_name}})</td><td>{{b.check_in}}</td><td>{{b.check_out}}</td><td>{{b.status}}</td><td>{{b.total_price}}</td>
+<td>{% if b.status in ('confirmed','checked_in') %}<form method="post" action="/cancel/{{b.booking_id}}" style="display:inline"><button>Скасувати</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

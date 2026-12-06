@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h3>Додати гостя</h3>
+<form method="post"><input name="full_name" placeholder="ПІБ" required><input name="email" placeholder="Email" required><input name="phone" placeholder="Телефон"><button>Додати</button></form>
+<table><tr><th>ID</th><th>ПІБ</th><th>Email</th><th>Телефон</th></tr>{% for g in guests %}<tr><td>{{g.guest_id}}</td><td>{{g.full_name}}</td><td>{{g.email}}</td><td>{{g.phone}}</td></tr>{% endfor %}</table>{% endblock %}

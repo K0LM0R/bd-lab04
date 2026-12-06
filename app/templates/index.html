@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h3>Дохід за готелями (представлення v_hotel_revenue)</h3><table><tr><th>Готель</th><th>Місто</th><th>Бронювань</th><th>Дохід, грн</th></tr>
+{% for r in stats %}<tr><td>{{r.hotel}}</td><td>{{r.city}}</td><td>{{r.bookings}}</td><td>{{r.revenue}}</td></tr>{% endfor %}</table>
+<h3>Популярні типи номерів</h3><table><tr><th>Тип</th><th>Бронювань</th></tr>{% for r in top_types %}<tr><td>{{r.type_name}}</td><td>{{r.n}}</td></tr>{% endfor %}</table>
+<h3>Бронювання та виручка за місяцями</h3><table><tr><th>Місяць</th><th>Бронювань</th><th>Виручка</th></tr>{% for r in monthly %}<tr><td>{{r.month}}</td><td>{{r.bookings}}</td><td>{{r.revenue}}</td></tr>{% endfor %}</table>
+<h3>Оплати за способом</h3><table><tr><th>Спосіб</th><th>Кількість</th><th>Сума</th></tr>{% for r in by_method %}<tr><td>{{r.method}}</td><td>{{r.n}}</td><td>{{r.total}}</td></tr>{% endfor %}</table>{% endblock %}

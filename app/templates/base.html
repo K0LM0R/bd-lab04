@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Бронювання готелів</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:1000px;margin:20px auto;padding:0 12px;background:#f4f6fb}h1{color:#1d4e89}
+nav a{margin-right:14px;color:#1d4e89;font-weight:600;text-decoration:none}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0}
+th,td{border:1px solid #d5dbe8;padding:6px 10px;text-align:left}th{background:#e6ecf7}input,select,button{padding:6px 10px;margin:3px 4px 3px 0;font:inherit}
+button{background:#1d4e89;color:#fff;border:0;border-radius:5px}.flash{background:#fff3cd;border:1px solid #ffe69c;padding:8px 12px;margin:8px 0;border-radius:5px}</style></head>
+<body><h1>🏨 Система бронювання готелів</h1><nav><a href="/">Аналітика</a><a href="/guests">Гості</a><a href="/bookings">Бронювання</a></nav>
+{% for m in get_flashed_messages() %}<div class="flash">{{m}}</div>{% endfor %}{% block body %}{% endblock %}</body></html>
